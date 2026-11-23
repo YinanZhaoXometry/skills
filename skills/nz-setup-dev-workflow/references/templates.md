@@ -9,7 +9,8 @@
     <One line on what is deliberately NOT here (renamed/removed things).>
 
     ## Repo layout
-    <annotated tree — one line of truth per directory>
+    <annotated tree — one line of truth per directory; doubles as the
+    artifact→home index: every artifact class names its dir here>
 
     ## Commands
     <exact invocation forms, including traps — e.g. "never invoke <tool> bare in
@@ -31,8 +32,17 @@
 ## docs/agents/workflow.md (compact shape)
 
     # Workflow
-    Ownership split + scale ladder (small → straight to build; feature →
-    grill→spec→tickets; UI → design doc; project-level → full chain + spine)
+    Ownership split (NAMED stage→tool table) + scale ladder (small → straight
+    to build; feature → grill→spec→tickets; UI → design doc; project-level →
+    full chain + spine)
+    ## Artifact homes     — brief → docs/product/brief-{name}/ · UX →
+                             docs/design/ (DESIGN.md + EXPERIENCE.md) ·
+                             spine → docs/architecture/ (stable IDs) ·
+                             ADR → docs/adr/ · glossary → GLOSSARY.md ·
+                             tickets → .scratch/  (defaults; mirrors the
+                             AGENTS.md layout; audit adjusts per repo)
+    ## Tool conventions   — tools are guests: no tool-owned infra dirs (no
+                             `_bmad/`); outputs go to the declared homes
     ## Epic lifecycle      — claim → route → grill → slice → worktree → build
                              → gate&merge → distill (one paragraph each)
     ## Worktree discipline — never on main checkout; naming; merge = delete

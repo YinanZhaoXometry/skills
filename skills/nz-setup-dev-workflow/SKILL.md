@@ -42,15 +42,30 @@ and dated:
 
 Rules of thumb:
 - "truth from code, <date>" on anything checkable
+- Every artifact class has a DECLARED HOME. Defaults (audit adjusts per
+  repo): brief → `docs/product/brief-{name}/`; UX → `docs/design/`
+  (`DESIGN.md` + `EXPERIENCE.md`); architecture spine → `docs/architecture/`
+  (decisions carry stable IDs); ADR → `docs/adr/` (domain-modeling's, not
+  the spine's); glossary → root `GLOSSARY.md`; tickets/epics → `.scratch/`.
+  The Repo layout section is the index that names them — an artifact with
+  no home gets one declared here before it is first written
+- Tools are guests: no tool-owned infra directories (`_bmad/`-style
+  scaffolds, no dot-dir kitchens). Run planning tools infra-free — outputs
+  land straight in the declared homes; tool state (memlogs, editorial
+  config) is maintained by hand or kept out of the repo
 - A convention without a stated enforcement (gate / test / review) is cut or
   moved to gates — prose nobody checks is drift waiting to happen
 - Nontrivial stacks get their own `AGENTS.md` as their architecture contract
 
 ## 3 · docs/agents/ (the process contract, four files)
 
-- `workflow.md` — planning scale ladder, epic lifecycle summary, worktree
-  discipline, cross-session claim rules (from nz-dev-workflow's body, adapted
-  to this repo's names; NOT a copy — this file is the repo-level authority)
+- `workflow.md` — planning scale ladder; the stage→artifact→tool ownership
+  table (which NAMED skills play brief / UX / spine / grill / build in THIS
+  repo — never left implicit); the artifact→home map (mirrors the AGENTS.md
+  layout); tool run conventions (infra-free, no tool-owned dirs); epic
+  lifecycle summary, worktree discipline, cross-session claim rules (from
+  nz-dev-workflow's body, adapted to this repo's names; NOT a copy — this
+  file is the repo-level authority)
 - `issue-tracker.md` — board conventions, frontier definition, and the
   "publish to the tracker" / "fetch ticket" semantics skills rely on
 - `triage-labels.md` — the five roles + done, mapped to this repo's strings

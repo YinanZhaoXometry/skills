@@ -27,6 +27,14 @@ the authority for THAT repo. This skill is the portable distillation. Where
 they disagree, the repo wins in that repo — and the disagreement is itself a
 signal to fold the lesson back into this skill (see distillation).
 
+Artifacts are written to their DECLARED HOMES. The repo's AGENTS.md layout
+plus its workflow.md artifact→home map name them — the standard homes are
+`docs/product/brief-{name}/` (briefs), `docs/design/` (UX docs),
+`docs/architecture/` (spine, stable decision IDs), `docs/adr/` (ADRs),
+root `GLOSSARY.md`, `.scratch/` (tickets/epics). An artifact whose home is
+not declared gets the declaration landed in AGENTS.md first — no home, no
+write.
+
 ## The three axioms
 
 1. **Coordination state lives in committed files on `main`.** The board, specs,
@@ -62,6 +70,10 @@ session**. The claim IS the commit.
 | Project-level (~20+ sessions) | full planning chain + architecture spine |
 
 One spec pipeline per feature — never two over the same artifact.
+
+The NAMED tool per stage (which skill plays brief, UX, spine, grill, build)
+is the repo's `docs/agents/workflow.md` ownership table — read it there;
+this skill's artifact names stay generic on purpose.
 
 **2 · Grill & decide.** Read the existing spine docs / ADRs / glossary for the
 area FIRST. Challenge assumptions into a numbered decision table (B1..Bn:
@@ -170,4 +182,10 @@ one agent's memory alone.
 
 Artifacts matter more than tools. Proven per stage: BMAD planning skills
 (brief/PRD/UX/spine) · grill → to-spec → to-tickets · tdd / implement(-spec) /
-code-review · domain-modeling (glossary + ADRs, lazily).
+code-review · domain-modeling (glossary + ADRs, lazily). The named mapping
+for THIS repo is its `docs/agents/workflow.md` ownership table — it wins.
+
+Tools are guests: they land no infra directory of their own (no `_bmad/`-
+style scaffolds, no dot-dir kitchens). Planning tools run infra-free —
+outputs go straight to the declared homes; tool state (memlogs, editorial
+config) is maintained by hand or kept out of the repo.
